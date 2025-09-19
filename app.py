@@ -3,6 +3,8 @@ from pymongo import MongoClient
 from datetime import datetime
 from bson.objectid import ObjectId
 import bcrypt
+import os
+
 
 app = Flask(__name__)
 app.secret_key = "secret123"
@@ -10,7 +12,8 @@ app.secret_key = "secret123"
 # --------------------------
 # MongoDB
 # --------------------------
-client = MongoClient("mongodb://localhost:27017/")
+mongo_uri = os.getenv("MONGO_URI", "mongodb://localhost:27017/")
+client = MongoClient(mongo_uri)
 db = client.learning_db
 
 users = db.users
