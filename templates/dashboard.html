@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Courses</h2>
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100 course-card">
+            <div class="card-body">
+                <h5 class="card-title">{{ course.name }}</h5>
+                <a href="{{ url_for('course_page', name=course.name) }}" class="btn btn-primary mt-2">Open Course</a>
+                <a href="{{ url_for('interview_page', name=course.name) }}" class="btn btn-outline-secondary mt-2">Interview Q&A</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

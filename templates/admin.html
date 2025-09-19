@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Admin Panel</h2>
+
+<h4>Feedbacks</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>User</th>
+            <th>Course</th>
+            <th>Feedback</th>
+            <th>Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fb in feedbacks %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ fb.username }}</td>
+            <td>{{ fb.course }}</td>
+            <td>{{ fb.feedback }}</td>
+            <td>{{ fb.time.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4 class="mt-5">Login Records</h4>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>User</th>
+            <th>Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for lg in logins %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ lg.username }}</td>
+            <td>{{ lg.time.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
